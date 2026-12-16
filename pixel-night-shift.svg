@@ -1,15 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" clip-path="url(#scene-frame)" role="img" aria-labelledby="title description">
   <title id="title">Pixel Night Shift</title>
   <desc id="description">In a late-night security lab, a courier delivers a firmware chip, an analyst tests a phone, and an archivist files the results.</desc>
   <style>
     svg { --shift: 14s; }
     .runner { animation: deliver var(--shift) steps(33,end) infinite; }
-    .turn { animation: turn var(--shift) steps(1,end) infinite; transform-origin: 29px 0; }
+    .turn {
+      animation: turn var(--shift) steps(1,end) infinite, courier-step var(--shift) steps(1,end) infinite;
+      transform-origin: 29px 0;
+    }
     .carry { animation: unload var(--shift) steps(1,end) infinite; }
     .tray-chip { animation: receive var(--shift) steps(1,end) infinite; opacity: 1; }
-    .courier-gait { animation: courier-step var(--shift) steps(1,end) infinite; }
-    .stance { opacity: calc(1 - var(--stride, 0)); }
-    .stride { opacity: var(--stride, 0); }
+    .stance { opacity: calc(1 - max(var(--stride,0), calc(-1 * var(--stride,0)))); }
+    .step-out { opacity: max(0, var(--stride,0)); }
+    .step-in { opacity: max(0, calc(-1 * var(--stride,0))); }
+    .walk-body { transform: translateY(calc(-2px * max(0, var(--stride,0)))); }
     .arm-drop { animation: set-down var(--shift) steps(5,end) infinite; transform-origin: 39px 63px; }
     .analyst-head { animation: focus var(--shift) steps(4,end) infinite; }
     .probe-left { animation: probe-left var(--shift) steps(6,end) infinite; }
@@ -18,11 +22,18 @@
     .screen-sweep { animation: sweep 2.1s steps(16,end) infinite; }
     .phone-reader { animation: read-phone var(--shift) steps(18,end) infinite; }
     .archivist { animation: archive var(--shift) steps(22,end) infinite; }
-    .archive-turn { animation: turn-back var(--shift) steps(1,end) infinite; transform-origin: 30px 0; }
-    .archive-gait { animation: archive-step var(--shift) steps(1,end) infinite; --stride-fabric: #435253; --stride-highlight: #68746b; --stride-boot: #52604a; }
+    .archive-turn {
+      --stride-fabric: #435253;
+      --stride-highlight: #68746b;
+      --stride-boot: #52604a;
+      animation: turn-back var(--shift) steps(1,end) infinite, archive-step var(--shift) steps(1,end) infinite;
+      transform-origin: 30px 0;
+    }
     .archive-arm { animation: load-disk var(--shift) steps(8,end) infinite; transform-origin: 35px 52px; }
     .disk-in-hand { animation: disk-in-hand var(--shift) steps(1,end) infinite; }
     .shield-check { animation: accept var(--shift) steps(3,end) infinite; opacity: .25; }
+    .disk-filed { animation: filed var(--shift) steps(1,end) infinite; opacity: 0; }
+    .eye-blink { animation: blink var(--shift) steps(1,end) infinite; opacity: 0; }
     .window-light { animation: window-light 8s steps(1,end) infinite; }
     .steam { animation: rise 2.7s steps(6,end) infinite; }
     @keyframes deliver {
@@ -40,8 +51,9 @@
     @keyframes unload { 0%, 94%, 100% { opacity: 1; } 31%, 93% { opacity: 0; } }
     @keyframes receive { 0%, 92%, 100% { opacity: 0; } 31%, 91% { opacity: 1; } }
     @keyframes courier-step {
-      0%, 4%, 8%, 12%, 16%, 20%, 25%, 76%, 80%, 84%, 88%, 92%, 94%, 100% { --stride: 0; }
+      0%, 4%, 25%, 76%, 94%, 100% { --stride: 0; }
       6%, 10%, 14%, 18%, 22%, 78%, 82%, 86%, 90% { --stride: 1; }
+      8%, 12%, 16%, 20%, 24%, 80%, 84%, 88%, 92% { --stride: -1; }
     }
     @keyframes focus {
       0%, 25%, 76%, 100% { transform: translate(0,0); }
@@ -76,8 +88,9 @@
       85%, 97% { transform: scaleX(-1); }
     }
     @keyframes archive-step {
-      0%, 48%, 52%, 56%, 60%, 64%, 67%, 85%, 89%, 93%, 97%, 100% { --stride: 0; }
+      0%, 48%, 67%, 85%, 98%, 100% { --stride: 0; }
       50%, 54%, 58%, 62%, 66%, 87%, 91%, 95% { --stride: 1; }
+      52%, 56%, 60%, 64%, 89%, 93%, 97% { --stride: -1; }
     }
     @keyframes load-disk {
       0%, 65%, 85%, 100% { transform: rotate(0); }
@@ -85,6 +98,8 @@
     }
     @keyframes disk-in-hand { 0%, 98%, 100% { opacity: 1; } 77%, 97% { opacity: 0; } }
     @keyframes accept { 0%, 75%, 96%, 100% { opacity: .25; } 79%, 90% { opacity: 1; } }
+    @keyframes filed { 0%, 96%, 100% { opacity: 0; } 77%, 95% { opacity: 1; } }
+    @keyframes blink { 0%, 18%, 66%, 100% { opacity: 0; } 17%, 65% { opacity: 1; } }
     @keyframes window-light { 0%, 66%, 100% { opacity: .9; } 35% { opacity: .22; } }
     @keyframes rise {
       0% { transform: translateY(7px); opacity: .1; }
@@ -97,8 +112,11 @@
     }
   </style>
   <defs>
+    <clipPath id="scene-frame">
+      <rect width="960" height="320" rx="8"/>
+    </clipPath>
     <linearGradient id="wall" x2="0" y2="1">
-      <stop stop-color="#13182b"/><stop offset="1" stop-color="#26304a"/>
+      <stop stop-color="#101628"/><stop offset="1" stop-color="#202b43"/>
     </linearGradient>
     <linearGradient id="night" x2="0" y2="1">
       <stop stop-color="#111630"/><stop offset="1" stop-color="#243e70"/>
@@ -109,6 +127,22 @@
     <linearGradient id="blue-light" x2="0" y2="1">
       <stop stop-color="#9ff5ff" stop-opacity=".62"/><stop offset="1" stop-color="#4bc6e8" stop-opacity=".06"/>
     </linearGradient>
+    <radialGradient id="cool-bounce">
+      <stop stop-color="#4b8cbb" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#4b8cbb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber-bounce">
+      <stop stop-color="#e39051" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e39051" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="terminal-bounce">
+      <stop stop-color="#67ba84" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#67ba84" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="plaster" width="48" height="28" patternUnits="userSpaceOnUse">
+      <path fill="#7a8db0" opacity=".08" d="M4 7h2v1H4zm24-3h4v1h-4zm11 11h2v1h-2zm-24 8h3v1h-3z"/>
+      <path fill="#0a101e" opacity=".17" d="M9 17h4v1H9zm19 7h2v1h-2zm16-19h2v1h-2z"/>
+    </pattern>
     <pattern id="pegboard" width="12" height="12" patternUnits="userSpaceOnUse">
       <path fill="#10172a" d="M2 2h3v3H2z"/>
       <path fill="#44516a" d="M2 5h3v1H2z"/>
@@ -176,8 +210,12 @@
 
   <!-- Night city and workshop shell -->
   <path fill="url(#wall)" d="M0 0h960v279H0z"/>
-  <path fill="#0b1020" d="M0 0h960v12H0zm0 261h960v18H0z"/>
-  <path fill="#232d47" d="M0 13h960v3H0zm0 241h960v7H0z"/>
+  <path fill="url(#plaster)" d="M0 16h960v245H0z"/>
+  <ellipse cx="315" cy="174" rx="192" ry="136" fill="url(#amber-bounce)"/>
+  <ellipse cx="550" cy="176" rx="234" ry="162" fill="url(#cool-bounce)"/>
+  <ellipse cx="834" cy="101" rx="119" ry="98" fill="url(#terminal-bounce)"/>
+  <path fill="#0b1020" d="M0 0h960v12H0zm0 266h960v13H0z"/>
+  <path fill="#28334c" d="M0 13h960v2H0zm0 261h960v2H0z"/>
   <path fill="#1b243b" d="M10 201h940v3H10zM179 0h6v278h-6zm382 0h5v278h-5zm315 0h6v278h-6z"/>
   <path fill="none" stroke="#101727" stroke-width="10" d="M159 1v24h159v-13h233v22h23v142h110"/>
   <path fill="none" stroke="#2b374e" stroke-width="3" d="M162 1v20h151V9h242v21h23v143h99"/>
@@ -186,14 +224,19 @@
   <path fill="#0d1325" d="M578 16h215v128H578z"/>
   <path fill="url(#night)" d="M587 23h197v112H587z"/>
   <g transform="translate(588 40) scale(1.12 .98)"><use href="#city"/></g>
+  <path fill="#adb8c9" opacity=".62" d="M607 75h2v2h-2zm19-9h2v2h-2zm49 9h2v2h-2zm22-8h1v2h-1zm73 1h2v2h-2z"/>
+  <path fill="#5a83b5" opacity=".20" d="M593 67h3v67h-3zm69 0h2v67h-2zm64 0h3v67h-3zm39 0h3v67h-3z"/>
   <path fill="#344a72" d="M598 29h174v2H598zm22 19h160v2H620z"/>
   <path fill="#141a30" d="M582 60h208v5H582zm0 35h208v5H582zm67-76h5v123h-5zm67 0h5v123h-5z"/>
   <path fill="#252e49" d="M583 23h202v7H583zm0 13h202v7H583zm0 13h202v5H583z"/>
   <path fill="#43506e" d="M583 26h202v1H583zm0 13h202v1H583zm0 12h202v1H583zm-7 87h220v5H576z"/>
+  <path fill="#6c7e9b" opacity=".54" d="M579 139h215v1H579zm26-78h29v1h-29zm59 0h40v1h-40zm64 0h42v1h-42z"/>
+  <path fill="#151c30" d="M589 143h195v4H589z"/>
 
   <path fill="#131727" d="M26 56h134v225H26z"/>
   <path fill="url(#night)" d="M39 65h94v208H39z"/>
   <g transform="translate(40 98) scale(.54 1.06)"><use href="#city"/></g>
+  <path fill="#91a4c3" opacity=".8" d="M52 80h2v2h-2zm49-4h2v2h-2zm15 18h2v2h-2zm-67 13h2v2h-2zm50 2h1v2h-1z"/>
   <path fill="#d8dddf" d="M66 84h8v3h-5v8h4v4h6v3H69v-3h-5v-4h-2v-7h4z"/>
   <path fill="#384162" d="M40 174h7v7h7v8h7v8h8v8h7v7h7v8h7v7h8v45H40z"/>
   <path fill="none" stroke="#5a6076" stroke-width="3" d="m40 167 65 62m-57-50v16m12-4v17m12-5v17m12-6v17"/>
@@ -206,12 +249,15 @@
   <!-- Reference board, tools, and storage -->
   <path fill="#0f1526" d="M200 31h191v117H200z"/>
   <path fill="#76564e" d="M203 34h184v109H203z"/>
-  <path fill="#4c3942" d="M209 40h172v96H209z"/>
-  <path fill="#8e6952" d="M211 41h166v2H211zm0 93h166v2H211z"/>
-  <path fill="none" stroke="#b85e57" stroke-width="2" d="m232 67 47 28 41-33 34 48m-121-43 37-16 79 57"/>
-  <path fill="#c5af9e" d="M220 64h25v26h-25zm46 24h25v25h-25zm43-34h25v25h-25zm32 47h24v25h-24z"/>
+  <path fill="#4a3b45" d="M209 40h172v96H209z"/>
+  <path fill="url(#plaster)" d="M209 40h172v96H209z"/>
+  <path fill="#9b7458" d="M211 41h166v2H211zm0 93h166v2H211z"/>
+  <path fill="none" stroke="#ad6263" stroke-width="1.5" d="m232 67 47 28 41-33 34 48m-121-43 37-16 79 57"/>
+  <path fill="#c9b1a2" d="M220 64h25v26h-25zm46 24h25v25h-25zm43-34h25v25h-25zm32 47h24v25h-24z"/>
   <path fill="#60718a" d="M223 67h19v17h-19zm46 24h19v15h-19zm43-34h19v16h-19zm32 47h18v16h-18z"/>
+  <path fill="#384159" d="M223 80h4v-3h4v-3h3v3h4v3h4v4h-19zm46 20h7v-5h4v3h8v8h-19zm43-33h5v-3h4v-4h3v5h3v2h4v6h-19zm32 51h5v-5h8v-3h5v10h-18z"/>
   <path fill="#ce9c65" d="M246 109h16v20h-16zm50-3h16v13h-16zm50-55h16v14h-16zm17 15h11v11h-11z"/>
+  <path fill="#92654f" opacity=".72" d="M249 115h9v1h-9zm0 4h7v1h-7zm50-8h9v1h-9zm50-56h9v1h-9zm0 3h7v1h-7zm16 12h7v1h-7z"/>
   <path fill="#b45754" d="M230 63h4v4h-4zm46 23h4v4h-4zm44-34h4v4h-4zm32 47h4v4h-4z"/>
   <path fill="#43516b" stroke="#11182b" stroke-width="4" d="M404 35h151v79H404z"/>
   <path fill="url(#pegboard)" d="M409 40h141v69H409z"/>
@@ -222,6 +268,7 @@
   <path fill="#20263d" d="M513 57h9v12h-9z"/>
   <path fill="#465d7d" d="M420 93h29v12h-29zm103-5h18v17h-18z"/>
   <path fill="#7892ad" d="M420 93h29v3h-29zm103-5h18v3h-18z"/>
+  <path fill="#a3acc2" opacity=".65" d="M419 52h2v12h-2zm14-1h2v14h-2zm14 3h2v11h-2zm59 3h2v11h-2zm6-5h10v2h-10zm-89 46h4v4h-4zm103-5h3v8h-3z"/>
   <path fill="#151a2e" d="M885 71h65v206h-65z"/>
   <path fill="#3e4961" d="M882 67h68v6h-68zm4 55h64v5h-64zm0 60h64v6h-64zm0 60h64v6h-64z"/>
   <path fill="#677189" d="M888 101h30v21h-30zm34-12h18v33h-18zm-24 56h40v19h-40zm-5 22h45v15h-45z"/>
@@ -232,14 +279,20 @@
 
   <!-- Floor, material bins, and left workstation -->
   <path fill="url(#floor)" d="M0 279h960v41H0z"/>
-  <path fill="#18192b" d="M0 303h960v17H0z"/>
-  <path fill="#42415b" d="M0 303h960v3H0z"/>
+  <ellipse cx="111" cy="285" rx="151" ry="23" fill="url(#amber-bounce)"/>
+  <ellipse cx="520" cy="282" rx="251" ry="22" fill="url(#cool-bounce)"/>
+  <ellipse cx="786" cy="283" rx="151" ry="17" fill="url(#terminal-bounce)"/>
+  <path fill="#0e1423" opacity=".57" d="M179 276h247v6H179zm165 0h322v7H344zm429 0h175v6H773z"/>
+  <path fill="#15192c" d="M0 308h960v12H0z"/>
+  <path fill="#3b3d54" d="M0 308h960v2H0z"/>
   <path fill="url(#amber-light)" d="M108 48h32l91 231H19z"/>
-  <path fill="#ffb86d" opacity=".19" d="M20 279h209v11H20zm21 14h138v3H41z"/>
+  <path fill="#ffb86d" opacity=".24" d="M20 279h209v3H20zm21 14h138v2H41z"/>
+  <path fill="#ec9762" opacity=".35" d="M45 277h87v3H45zm0 5h105v1H45zm16 6h106v1H61z"/>
   <path fill="none" stroke="#45333c" stroke-width="4" d="M124 14v23h-12v10"/>
   <path fill="#6c4338" d="M115 36h13v6h8v5h8v7h-35v-7h6z"/>
   <path fill="#e9a063" d="M112 47h24v3h6v5h-31v-6h1z"/>
   <path fill="#ffdb9c" d="M112 53h31v3h-31z"/>
+  <path fill="#fff0bd" d="M117 54h21v2h-21z"/>
   <path fill="#151a26" d="M2 236h54v44H2z"/>
   <path fill="#4c4a48" d="M3 243h51v34H3z"/>
   <path fill="#b77a42" d="M3 242h51v4H3zm3 27h44v4H6zm7-24h5v33h-5zm24 0h5v33h-5z"/>
@@ -248,18 +301,23 @@
   <path fill="#121526" d="M190 192h215v12H190zm8 9h8v78h-8zm185 0h10v78h-10z"/>
   <path fill="#65505a" d="M183 188h228v9H183z"/>
   <path fill="#c29577" d="M183 188h228v3H183z"/>
+  <path fill="#a87a68" d="M191 191h94v1h-94zm106 0h82v1h-82zm-104 3h23v1h-23zm93 0h27v1h-27z"/>
   <path fill="#3a3346" d="M200 199h64v78h-64z"/>
   <g transform="translate(207 206)"><use href="#drawer"/><use href="#drawer" y="19"/><use href="#drawer" y="38"/></g>
   <path fill="#1b2338" stroke="#0e1427" stroke-width="3" d="M237 126h97v50h-97zm105 8h61v42h-61z"/>
   <path fill="#795035" d="M241 130h89v41h-89z"/>
   <path fill="#e99a4d" d="M243 132h85v2h-85zm0 36h85v2h-85z"/>
   <path fill="#bc703c" d="M246 137h80v28h-80z" opacity=".28"/>
+  <path fill="#57362e" opacity=".76" d="M247 138h6v2h-6zm0 4h9v2h-9zm0 17h11v2h-11zm62-21h16v2h-16zm4 26h12v1h-12z"/>
   <path fill="none" stroke="#ffc778" stroke-width="2" d="M266 141h22v18h-22zm4 4h14v10h-14zm19 5h9l4-6h14m-26 11h15l4 5h13m-60-10h-8m8-5h-12m12 10h-7"/>
   <path fill="#ffd28b" d="M271 137h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zm-15 22h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2z"/>
   <path fill="#263b56" d="M345 138h54v34h-54z"/>
   <path fill="#5cbbdb" d="M346 138h52v2h-52zm0 31h52v2h-52z"/>
+  <path fill="#47708c" opacity=".64" d="M349 148h47v1h-47zm0 8h47v1h-47zm0 8h47v1h-47zm9-21h1v23h-1zm10 0h1v23h-1zm10 0h1v23h-1zm10 0h1v23h-1z"/>
   <path fill="none" stroke="#78d4e9" stroke-width="1.5" class="waveform" d="M350 156h5l3-9 3 13 3-5h4l4-11 4 17 4-7h4l3-6 3 8h5"/>
   <path fill="#475065" d="M279 176h8v11h-8zm90 0h7v11h-7z"/>
+  <path fill="#a68e82" d="M322 172h4v2h-4z"/>
+  <path fill="#8bcfdd" d="M393 173h3v1h-3z"/>
   <path fill="#9c755c" d="M264 184h39v3h-39zm91 0h36v3h-36z"/>
   <path fill="#2a2433" d="M211 217h46v9h-46z"/>
   <path fill="#99817a" d="M211 217h46v3h-46z"/>
@@ -269,30 +327,37 @@
   <g transform="translate(57 146)">
     <g class="runner">
       <g class="turn">
-        <g class="courier-gait">
-          <use class="stance" href="#courier-legs"/>
-          <use class="stride" href="#stride-legs"/>
-        </g>
-        <path fill="#201b2c" d="M9 38h24v10h10v30h-8v12H9V79H2V54h7z"/>
-        <path fill="#77533f" d="M9 47h16v8h6v20h-6v8H9V73H5V55h4z"/>
-        <path fill="#b3805e" d="M9 52h11v4H9zm0 16h7v11H9z"/>
-        <path fill="#241827" d="M24 39h25v8h7v28h-8v18H19V78h-4V53h9z"/>
-        <path fill="#d18139" d="M24 48h22v7h6v19h-7v15H23V74h-5V55h6z"/>
-        <path fill="#efa14a" d="M29 49h12v6h7v7H32v-4H21v-5h8zm-8 18h9v15h-5v-5h-4z"/>
-        <path fill="#80533b" d="M38 74h8v11h-8z"/>
-        <path fill="#241b29" d="M23 11h9V4h18v3h6v5h5v23h-4v6h-8v8H31v-6h-7V31h-7V17h6z"/>
-        <path fill="#563b3d" d="M25 12h9V7h16v4h6v16h-6v-5H39v7h-5v12h-8V30H20V19h5z"/>
-        <path fill="#86584d" d="M32 10h17v4H37v5h-7v-4h2zm-8 11h5v10h-5z"/>
-        <path fill="#efac83" d="M42 20h12v9h6v7h-6v7h-6v5H36v-9h-4v-8h7v-6h3z"/>
-        <path fill="#bf7c64" d="M36 40h17v4h-5v4H36z"/>
-        <path fill="#2e232d" d="M49 28h4v5h-4z"/>
-        <path fill="#261b2b" d="M23 12H13v5H9v11H2v7h13v-4h6v-7h6z"/>
-        <path fill="#795044" d="M14 16h8v5h-6v8h-5v3H6v-5h6z"/>
-        <g class="arm-drop">
-          <path fill="#271d2b" d="M35 57h13v11h19v13H43V74h-8z"/>
-          <path fill="#e59a46" d="M37 59h8v11h15v8H45v-6h-8z"/>
-          <path fill="#f0b28b" d="M59 68h10v10H59z"/>
-          <g class="carry" transform="translate(60 49) scale(.78)"><use href="#chip"/></g>
+        <use class="stance" href="#courier-legs"/>
+        <use class="step-out" href="#stride-legs"/>
+        <use class="step-in" href="#stride-legs" transform="translate(58 0) scale(-1 1)"/>
+        <g class="walk-body">
+          <path fill="#201b2c" d="M9 38h24v10h10v30h-8v12H9V79H2V54h7z"/>
+          <path fill="#77533f" d="M9 47h16v8h6v20h-6v8H9V73H5V55h4z"/>
+          <path fill="#b3805e" d="M9 52h11v4H9zm0 16h7v11H9z"/>
+          <path fill="#594033" d="M8 59h12v2H8zm2 11h11v8H10z"/>
+          <path fill="#d0a17a" d="M12 70h8v2h-8zm6 0h2v4h-2z"/>
+          <path fill="#241827" d="M24 39h25v8h7v28h-8v18H19V78h-4V53h9z"/>
+          <path fill="#d18139" d="M24 48h22v7h6v19h-7v15H23V74h-5V55h6z"/>
+          <path fill="#efa14a" d="M29 49h12v6h7v7H32v-4H21v-5h8zm-8 18h9v15h-5v-5h-4z"/>
+          <path fill="#80533b" d="M38 74h8v11h-8z"/>
+          <path fill="#ffc479" d="M25 50h8v2h-8zm-3 10h3v10h-3zm6 23h10v2H28z"/>
+          <path fill="#241b29" d="M23 11h9V4h18v3h6v5h5v23h-4v6h-8v8H31v-6h-7V31h-7V17h6z"/>
+          <path fill="#563b3d" d="M25 12h9V7h16v4h6v16h-6v-5H39v7h-5v12h-8V30H20V19h5z"/>
+          <path fill="#9a6b55" d="M32 10h17v3H37v6h-7v-4h2zm-8 11h5v10h-5z"/>
+          <path fill="#efac83" d="M42 20h12v9h6v7h-6v7h-6v5H36v-9h-4v-8h7v-6h3z"/>
+          <path fill="#bf7c64" d="M36 40h17v4h-5v4H36zm0-9h3v6h-3z"/>
+          <path fill="#2e232d" d="M48 26h6v2h-6zm1 3h4v4h-4zm1 9h5v1h-5z"/>
+          <path fill="#f7c4a0" d="M51 33h7v2h-7z"/>
+          <path fill="#261b2b" d="M23 12H13v5H9v11H2v7h13v-4h6v-7h6z"/>
+          <path fill="#795044" d="M14 16h8v5h-6v8h-5v3H6v-5h6z"/>
+          <path fill="#e5a55c" d="M21 17h4v5h-4z"/>
+          <g class="arm-drop">
+            <path fill="#271d2b" d="M35 57h13v11h19v13H43V74h-8z"/>
+            <path fill="#e59a46" d="M37 59h8v11h15v8H45v-6h-8z"/>
+            <path fill="#ffd084" d="M46 71h12v2H46z"/>
+            <path fill="#f0b28b" d="M59 68h10v10H59z"/>
+            <g class="carry" transform="translate(60 49) scale(.78)"><use href="#chip"/></g>
+          </g>
         </g>
       </g>
     </g>
@@ -302,14 +367,18 @@
   <path fill="#111829" stroke="#0c101d" stroke-width="3" d="M787 108h84v171h-84z"/>
   <path fill="#36453f" d="M791 114h76v159h-76z"/>
   <path fill="#4e6154" d="M791 114h76v4h-76zm0 53h76v3h-76z"/>
+  <path fill="#6c8273" d="M793 119h2v47h-2zm0 54h2v94h-2zm3 97h67v2h-67z"/>
   <path fill="#101823" d="M798 124h59v36h-59z"/>
+  <path fill="#23332f" d="M800 126h54v4h-54zm0 28h54v3h-54z"/>
   <path fill="#607660" d="M799 145h52v5h-52z"/>
   <path fill="#1b2525" d="M800 146h50v2h-50z"/>
+  <path class="disk-filed" fill="#92bf9b" d="M805 146h23v2h-23z"/>
   <path fill="#596772" stroke="#101721" stroke-width="3" d="M802 51h66l9 9-7 48h-79z"/>
   <path fill="#1e4039" d="M809 58h52v42h-63z"/>
   <path fill="#2b5d4b" d="M809 59h52v4h-52zm-9 37h58v3h-58z"/>
   <path fill="none" stroke="#7ccf92" stroke-width="2" d="M829 67l13 5v11l-5 6-8 5-8-5-5-6V72z"/>
   <path class="shield-check" fill="none" stroke="#c9ffb2" stroke-width="3" d="m822 81 5 5 10-10"/>
+  <path class="shield-check" fill="#a1e8a0" d="M805 91h5v1h-5zm42 0h6v1h-6zm-12 63h4v2h-4zm7 0h4v2h-4z"/>
   <path fill="#7ac48a" d="M860 155h4v4h-4z"/>
   <g transform="translate(802 176)"><use href="#drawer"/><use href="#drawer" y="23"/><use href="#drawer" y="46"/><use href="#drawer" y="69"/></g>
   <path fill="#1a2331" d="M883 223h66v56h-66z"/>
@@ -320,25 +389,30 @@
   <g transform="translate(675 146)">
     <g class="archivist">
       <g class="archive-turn">
-        <g class="archive-gait">
-          <use class="stance" href="#archive-legs"/>
-          <use class="stride" href="#stride-legs" transform="translate(8 0)"/>
-        </g>
-        <path fill="#132521" d="M17 42h31v10h9v27h-9v14H15V82H8V58h9z"/>
-        <path fill="#57714b" d="M20 48h25v10h9v17h-8v13H18V75h-7V60h9z"/>
-        <path fill="#8ea460" d="M23 49h19v10h5v6H27v-5H15v-3h8zm-7 22h7v11h-7z"/>
-        <path fill="#363b2d" d="M39 69h9v14h-9zm-21 9h6v10h-6z"/>
-        <path fill="#202621" d="M16 11h9V5h21v4h7v5h6v20h-5v10H42v6H25v-8H14v-9H8V20h8z"/>
-        <path fill="#556448" d="M17 12h11V8h18v4h7v14h-9v-7H32v8h-9v11h-9v-7H9V20h8z"/>
-        <path fill="#84945a" d="M22 12h23v4H29v6H16v-4h6z"/>
-        <path fill="#e5a983" d="M43 23h10v7h5v7h-6v7h-8v5H33v-8h-5v-8h9v-6h6z"/>
-        <path fill="#a77163" d="M38 43h13v3h-7v4H33v-5h5z"/>
-        <path fill="#2a252b" d="M49 29h4v6h-4z"/>
-        <g class="archive-arm">
-          <path fill="#182525" d="M32 51h15v10h32v12H47v-4H32z"/>
-          <path fill="#809855" d="M35 53h10v11h29v6H45v-4H35z"/>
-          <path fill="#ebae83" d="M72 59h10v10H72z"/>
-          <g class="disk-in-hand" transform="translate(79 52)"><use href="#disk"/></g>
+        <use class="stance" href="#archive-legs"/>
+        <use class="step-out" href="#stride-legs" transform="translate(8 0)"/>
+        <use class="step-in" href="#stride-legs" transform="translate(60 0) scale(-1 1)"/>
+        <g class="walk-body">
+          <path fill="#132521" d="M17 42h31v10h9v27h-9v14H15V82H8V58h9z"/>
+          <path fill="#57714b" d="M20 48h25v10h9v17h-8v13H18V75h-7V60h9z"/>
+          <path fill="#8ea460" d="M23 49h19v10h5v6H27v-5H15v-3h8zm-7 22h7v11h-7z"/>
+          <path fill="#363b2d" d="M39 69h9v14h-9zm-21 9h6v10h-6z"/>
+          <path fill="#a5b772" d="M18 62h4v6h-4zm9 19h13v2H27z"/>
+          <path fill="#202621" d="M16 11h9V5h21v4h7v5h6v20h-5v10H42v6H25v-8H14v-9H8V20h8z"/>
+          <path fill="#556448" d="M17 12h11V8h18v4h7v14h-9v-7H32v8h-9v11h-9v-7H9V20h8z"/>
+          <path fill="#84945a" d="M22 12h23v4H29v6H16v-4h6z"/>
+          <path fill="#343e31" d="M33 16h12v2H33zm-15 9h4v8h-4z"/>
+          <path fill="#e5a983" d="M43 23h10v7h5v7h-6v7h-8v5H33v-8h-5v-8h9v-6h6z"/>
+          <path fill="#a77163" d="M38 43h13v3h-7v4H33v-5h5zm-5-9h4v5h-4z"/>
+          <path fill="#2a252b" d="M48 26h7v2h-7zm1 4h4v5h-4zm0 9h6v1h-6z"/>
+          <path fill="#f4c29c" d="M52 34h5v2h-5z"/>
+          <g class="archive-arm">
+            <path fill="#182525" d="M32 51h15v10h32v12H47v-4H32z"/>
+            <path fill="#809855" d="M35 53h10v11h29v6H45v-4H35z"/>
+            <path fill="#b5c47a" d="M49 63h13v2H49z"/>
+            <path fill="#ebae83" d="M72 59h10v10H72z"/>
+            <g class="disk-in-hand" transform="translate(79 52)"><use href="#disk"/></g>
+          </g>
         </g>
       </g>
     </g>
@@ -357,6 +431,8 @@
   <path fill="#30588e" d="M441 171h21v-11h29v7h15v10h12v24h-11v16h-59v-14h-13v-21h6z"/>
   <path fill="#4f83bd" d="M443 174h19v-10h12v13h-9v9h-24zm49-5h11v10h8v13h-9v-9h-10zm-53 24h16v13h-12z"/>
   <path fill="#789bb9" d="M455 163h11v-7h23v6h-14v7h-10v6h-7z"/>
+  <path fill="#a1cad8" d="M461 169h5v5h-5zm4 4h5v2h-5zm41 8h3v11h-3z"/>
+  <path fill="#213d6a" d="M471 175h3v13h-3zm22 2h2v16h-2z"/>
   <g class="analyst-head">
     <path fill="#121728" d="M457 119h11v-9h13v-8h12v7h13v-5h8v10h14v13h7v13h-8v19h-7v13h-18v5h-24v-10h-11v-9h-8v-13h-7v-17h5z"/>
     <path fill="#303953" d="M459 123h14v-9h13v-7h7v8h15v-5h4v9h13v12h-12v6h-11v-6h-16v8h-12v15h-9v-13h-8v-13h2z"/>
@@ -365,24 +441,32 @@
     <path fill="#b77466" d="M474 152h8v9h8v7h24v5h-30v-10h-10zm36-1h5v7h-5z"/>
     <path fill="#191b28" d="M479 139h21v3h8v-2h19v12h-17v-6h-9v8h-21z"/>
     <path fill="#c3dce1" d="M483 142h13v8h-13zm29 1h11v7h-11z"/>
+    <path fill="#eff9f3" d="M484 142h10v2h-10zm29 1h9v1h-9z"/>
     <path fill="#3c3544" d="M490 145h4v5h-4zm24 0h4v5h-4z"/>
+    <path class="eye-blink" fill="#665165" d="M483 146h13v3h-13zm29 0h11v3h-11z"/>
     <path fill="#633e45" d="M505 162h11v2h-11z"/>
   </g>
 
   <path fill="#151727" d="M352 216h314v14H352zm7 12h13v53h-13zm283 0h13v53h-13z"/>
   <path fill="#78606d" d="M343 209h327v13H343z"/>
   <path fill="#c89c83" d="M343 209h327v4H343z"/>
+  <path fill="#efb99c" opacity=".72" d="M347 209h132v1H347zm249 0h69v1h-69z"/>
+  <path fill="#976f67" d="M350 216h87v1h-87zm104 0h26v1h-26zm92 0h91v1h-91zm-63 3h112v1H483z"/>
   <path fill="#49384b" d="M344 220h325v4H344zm20 4h5v55h-5zm285 0h5v55h-5z"/>
   <path fill="#21475f" d="M483 204h113v5H483z"/>
   <path fill="#5585a0" d="M492 201h96v5h-96z"/>
   <path fill="#272c40" d="M516 194h49v11h-49z"/>
   <path fill="#60b4c5" d="M519 195h44v7h-44z"/>
+  <path fill="#3d7d8f" d="M520 201h42v1h-42zm8-6h15v1h-15z"/>
+  <path fill="#d8f4ed" opacity=".78" d="M528 197h3v2h-3zm7 0h2v2h-2zm11 0h3v2h-3zm8 0h3v2h-3z"/>
   <path fill="#bcf9fe" class="phone-reader" d="M520 195h5v7h-5z"/>
   <path fill="#121a2a" d="M594 175h49v34h-49z"/>
   <path fill="#6a7e89" d="M597 177h44v29h-44z"/>
+  <path fill="#a6b4ac" d="M598 178h42v1h-42zm0 1h1v25h-1z"/>
   <path fill="#132a34" d="M600 180h32v16h-32z"/>
   <path fill="none" stroke="#8ee69e" stroke-width="1.7" class="waveform" d="M602 189h4l3-5 4 9 4-8 3 4 4-3h5"/>
   <path fill="#182331" d="M635 181h4v5h-4zm0 8h4v5h-4zm-34 12h5v3h-5zm10 0h5v3h-5z"/>
+  <path fill="#9bd3a0" d="M624 201h4v2h-4z"/>
   <path fill="none" stroke="#9c5454" stroke-width="2" d="M603 204v20h10v9h16v-29"/>
   <path fill="#b08c7b" d="M373 190h16v18h-16zm16 3h5v8h-5z"/>
   <path fill="#e1c4a5" d="M374 190h13v3h-13zm0 3h3v13h-3z"/>
@@ -396,8 +480,10 @@
   <path fill="none" stroke="#718eb1" stroke-width="5" d="M600 172v-25l-45-39-17 15"/>
   <path fill="#263552" stroke="#a3b4cc" stroke-width="2" d="M596 143h8v8h-8zm-45-40h8v8h-8z"/>
   <path fill="#b2d9e4" stroke="#1b2a45" stroke-width="4" d="m516 132 10-9h32l17 10 5 13-10 12h-34l-17-9z"/>
+  <path fill="#81a6c0" d="m520 146 16 9h32l8-8-1 5-8 7h-30l-14-8z"/>
   <path fill="#77cee4" d="m526 133 7-5h24l11 7 3 8-8 8h-25l-12-6z"/>
   <path fill="#e1ffff" d="m530 134 7-4h18l10 5-4 3h-25zm-1 9h12l7 4h12l-4 3h-18z"/>
+  <path fill="#b3edf1" d="M539 130h16v2h-16zm25 10h3v3h-3z"/>
   <g class="probe-left">
     <path fill="#1b2646" d="M443 183h15l11 9 10 1v11h-17l-11-7h-8z"/>
     <path fill="#427abb" d="M443 184h13l12 10h8v7h-12l-13-8h-8z"/>
@@ -419,4 +505,5 @@
   <path fill="#302c35" d="M575 246h30v7h-6v-4h-18v4h-6zm10 14h13v7h-13z"/>
   <path fill="#b9a47d" d="M587 259h9v4h-9z"/>
   <path fill="#4cd0dd" opacity=".24" class="screen-sweep" d="M346 138h52v1h-52z"/>
+  <rect x=".5" y=".5" width="959" height="319" rx="7.5" fill="none" stroke="#39445b" opacity=".74"/>
 </svg>
