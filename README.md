@@ -4,7 +4,7 @@
 
 I reverse engineer firmware and Android apps, study web and API vulnerabilities, and build tools for security research. I founded [LeakHunterX](https://leakhunterx.com) to help teams find exposed credentials and review the evidence behind each finding.
 
-![Three miniature researchers carry a firmware chip to a test bench, inspect a phone, and file a disclosure report.](./research-bench.svg)
+![Pixel Night Shift. A courier delivers a firmware chip, an analyst probes a phone under a magnifying lamp, and an archivist files the results.](./pixel-night-shift.svg)
 
 ### Selected work
 
