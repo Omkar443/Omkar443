@@ -65,7 +65,7 @@ The open-source agent is at the release-candidate stage. [Product](https://leakh
 
 ## GitHub activity
 
-[GitHub overview and contributions](https://github.com/Omkar443?tab=overview) · [Public repositories](https://github.com/Omkar443?tab=repositories)
+[Contribution graph](https://github.com/Omkar443?tab=overview#js-contribution-activity-description) · [Public repositories](https://github.com/Omkar443?tab=repositories)
 
 ## Contact
 
