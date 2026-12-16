@@ -1,191 +1,74 @@
-<div align="center">
+# Omkar Sahni
 
-<img src="./banner.png" width="100%" alt="Omkar Sahni — Security Researcher"/>
+**Independent security researcher · Firmware reverse engineer · Founder of [LeakHunterX](https://leakhunterx.com)**
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
+  <img src="./assets/profile-light.svg" alt="Understanding systems. Finding weaknesses. Building better security.">
+</picture>
 
-[![LeakHunterX](https://img.shields.io/badge/LeakHunterX-E11D48?style=for-the-badge&labelColor=0D1117)](https://leakhunterx.com)
-[![HackerOne](https://img.shields.io/badge/HackerOne-181717?style=for-the-badge&logo=hackerone&logoColor=white)](https://hackerone.com/omkar_sahni)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-181717?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/omkar-sahni-89b952324)
+## About
 
-<br>
+I reverse engineer firmware and Android apps, research vulnerabilities in web applications, APIs, and embedded devices, and build tools to make that work repeatable. I start by tracing how a system behaves, validate findings in a controlled environment, and prepare evidence for responsible disclosure.
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2300&pause=700&color=F43F5E&center=true&vCenter=true&width=850&lines=Firmware+Reverse+Engineering;Android+Security+Research;Vulnerability+Research;IoT+%26+Embedded+Security;Building+LeakHunterX" />
-
-</div>
-
----
-
-## `$ whoami`
-
-```bash
-omkar@research:~$ whoami
-
-Security Researcher
-Firmware Reverse Engineer
-Android Security Researcher
-Security Tool Builder
-Founder @ LeakHunterX
-```
-
-Independent security researcher working across **firmware, Android, web, IoT and offensive-security engineering**.
-
-I research vulnerabilities from **reverse engineering and dynamic analysis → exploit validation → responsible disclosure**, while also building security infrastructure and automation.
-
-<div align="center">
-
-`FIRMWARE RE` • `ANDROID` • `WEB / API` • `IoT` • `SECURITY AUTOMATION`
-
-</div>
-
----
-
-## 🛡 Selected Security Research
-
-<img src="./works.png" width="100%" alt="Selected Security Research"/>
-
-<div align="center">
-
-**TP-Link Archer C7 v5**  
-`2 CVE submissions pending with MITRE`
-
-**TikTok**  
-`$4,500 Responsible Disclosure Bounty`
-
-**Coinbase Wallet**  
-`Android Security Research`
-
-</div>
-
-<details>
-<summary><b>Technical details</b></summary>
-
-<br>
+## Selected research
 
 ### TP-Link Archer C7 v5
-- `CWE-78` — command injection with unauthenticated RCE impact
-- `CWE-321` — hardcoded RSA private key
-- Binwalk → Lua/LuCI RE → QEMU ARM → dynamic analysis
-- Vendor confirmed product End-of-Life
+
+I unpacked and reverse engineered router firmware, using Binwalk and ARM emulation in QEMU to investigate command handling and embedded key material. I submitted two findings for CVE review.
 
 ### TikTok
-- Vulnerability discovery and impact validation
-- Sanitized proof of concept
-- Coordinated disclosure and remediation verification
+
+I investigated and validated a security finding, prepared a sanitized proof of concept, and reported it through coordinated disclosure.
 
 ### Coinbase Wallet
-- BIP-39 seed phrase exposure research
-- Android `AccessibilityService`
-- Controlled PoC APK
-- Multi-device validation
-- Mitigation analysis
 
-</details>
+I studied Android accessibility boundaries around recovery-phrase screens and evaluated the app's mitigation across multiple devices. The program closed the report as out of scope. [Public case study](https://www.linkedin.com/posts/omkar-sahni-89b952324_bugbounty-cybersecurity-coinbase-activity-7369722726309183489-OUnG)
 
----
+## Building LeakHunterX
 
-## ⚡ Building LeakHunterX
+LeakHunterX helps security teams find and review exposed credentials with a local scanning agent and a shared review workspace. The Python agent scans local projects, authorized GitHub repositories, scoped websites, and assigned archive snapshots. Acquisition and detection run on the agent. It records source provenance and journals sanitized evidence before sending it to the workspace for validation, change review, and reporting.
 
-<a href="https://leakhunterx.com">
-<img src="./leakhunterx.png" width="100%" alt="LeakHunterX"/>
-</a>
-
-<div align="center">
-
-**Distributed secret-scanning infrastructure designed to keep source code local.**
-
-`50+ SECRET PATTERNS` • `REAL-TIME SCANNING` • `JSON / CSV / PDF`
-
-<br>
-
-![Python](https://img.shields.io/badge/Python-111827?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-111827?style=flat-square&logo=fastapi&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-111827?style=flat-square&logo=redis&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-111827?style=flat-square&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-111827?style=flat-square&logo=docker&logoColor=white)
-
-<br>
-
-[**VISIT LEAKHUNTERX →**](https://leakhunterx.com)
-
-</div>
-
----
-
-## 🚀 Featured Projects
-
-<img src="./projects.png" width="100%" alt="Featured Projects"/>
-
-<div align="center">
-
-[**NYX**](https://github.com/Omkar443/nyx)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[**ProbeRaptor**](https://github.com/Omkar443/ProbeRaptor)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[**LeakHunterX Agent**](https://github.com/Omkar443/leakhunterx-agent)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[**Kioptrix Level 1**](https://github.com/Omkar443/Kioptrix-Level1-Writeup)
-
-</div>
-
----
-
-## ⚔ Research Arsenal · Journey · Activity
-
-<img src="./journey.png" width="100%" alt="Research Arsenal and Journey"/>
-
-<div align="center">
-
-### Research
-
-`Firmware RE` • `Android Security` • `Web Security` • `API Security` • `IoT / Embedded`
-
-### Tooling
-
-`Burp Suite` • `MobSF` • `JADX` • `Binwalk` • `QEMU` • `Nmap` • `Metasploit`
-
-### Engineering
-
-`Python` • `C` • `Java` • `JavaScript` • `Assembly` • `FastAPI` • `Redis` • `Docker` • `Linux`
-
-</div>
-
----
-
-## 📊 Live GitHub
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Omkar443&show_icons=true&hide_border=true&bg_color=0D1117&title_color=F43F5E&icon_color=F43F5E&text_color=C9D1D9&ring_color=F43F5E"/>
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Omkar443&layout=compact&hide_border=true&bg_color=0D1117&title_color=F43F5E&text_color=C9D1D9"/>
-
-</div>
-
----
-
-<div align="center">
-
-## `BREAK ASSUMPTIONS // BUILD BETTER SYSTEMS`
-
-`Firmware` • `Android` • `Web` • `IoT` • `Security Research`
-
-<br>
-
-[![LeakHunterX](https://img.shields.io/badge/LeakHunterX-E11D48?style=for-the-badge&labelColor=0D1117)](https://leakhunterx.com)
-[![HackerOne](https://img.shields.io/badge/HackerOne-181717?style=for-the-badge&logo=hackerone&logoColor=white)](https://hackerone.com/omkar_sahni)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-181717?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/omkar-sahni-89b952324)
-
-<br><br>
-
-```text
-omkar@research:~$ ./find-next-bug
-
-[+] curiosity enabled
-[+] assumptions questioned
-[+] research continues...
-
-█
+```mermaid
+flowchart LR
+    sources["Scan sources"] --> agent["Local Python agent"]
+    agent -->|Sanitized evidence| workspace["Review workspace"]
 ```
 
-</div>
+The open-source agent is at the release-candidate stage. [Product](https://leakhunterx.com) · [Agent architecture](https://github.com/Omkar443/leakhunterx-agent#architecture) · [Releases](https://github.com/Omkar443/leakhunterx-agent/releases)
+
+## Featured projects
+
+- **[LeakHunterX Agent](https://github.com/Omkar443/leakhunterx-agent)** · Python · Release candidate<br>
+  Local acquisition and detection runtime for secret scanning and evidence delivery.
+- **[NYX](https://github.com/Omkar443/nyx)** · Python, React, Vite · Research project<br>
+  AI-assisted security research workspace for organizing findings, triage, and evidence.
+- **[ProbeRaptor](https://github.com/Omkar443/ProbeRaptor)** · Python · Open source<br>
+  Modular reconnaissance framework for subdomain discovery, service inventory, and reporting.
+- **[Kioptrix Level 1](https://github.com/Omkar443/Kioptrix-Level1-Writeup)** · Linux, Markdown · Lab write-up<br>
+  A technical walkthrough of the Kioptrix Level 1 challenge.
+
+## Technical stack
+
+- **Reverse engineering** · Binwalk, QEMU, JADX, assembly
+- **Security research** · Burp Suite, MobSF, Nmap
+- **Languages** · Python, C, Java, JavaScript
+- **Application development** · FastAPI, React, Vite
+- **Infrastructure and tooling** · Linux, Git, Docker, Redis
+
+## Journey
+
+- **Electrical and electronics engineering** · Academic foundation followed by work in industrial electrical engineering.
+- **Cybersecurity at Parul University** · B.Tech studies with hands-on work in application security and programming.
+- **Independent research and product development** · Firmware and Android research, responsible disclosure, and founding LeakHunterX.
+
+## GitHub activity
+
+[GitHub overview and contributions](https://github.com/Omkar443?tab=overview) · [Public repositories](https://github.com/Omkar443?tab=repositories)
+
+## Contact
+
+[HackerOne](https://hackerone.com/omkar_sahni) · [LinkedIn](https://www.linkedin.com/in/omkar-sahni-89b952324) · [LeakHunterX](https://leakhunterx.com)
+
+> Break assumptions. Understand the system. Build better.
